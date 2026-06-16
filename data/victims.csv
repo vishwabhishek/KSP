@@ -1,0 +1,101 @@
+fir_id,fir_number,victim_id,name,age,gender,occupation,address,injury_sustained,financial_loss
+1,FIR-2023-11-0001,VIC-0001,Anil Kumar,47,Male,Electrician,"260, Nadkarni Chowk, Malleshwaram",Grievous,266161
+2,FIR-2025-17-0002,VIC-0002,Meena Kumari,63,Female,Teacher,"393, Bhatia Road, Yelahanka",Minor,496421
+3,FIR-2025-18-0003,VIC-0003,Ravi Shankar,52,Male,Unemployed,"4, Bhargava, Hebbal",None,0
+4,FIR-2025-08-0004,VIC-0004,Praveen Singh,45,Male,Unemployed,"402, Krishnamurthy Street, Belagavi",Fatal,0
+5,FIR-2025-15-0005,VIC-0005,Ravi Shankar,27,Male,Student,"275, Toor Road, Hubballi",Minor,146037
+6,FIR-2022-02-0006,VIC-0006,Nagaraj M,31,Male,Street Vendor,"147, Joshi Zila, Mangaluru",Fatal,0
+7,FIR-2023-18-0007,VIC-0007,Venkatesh Rao,18,Male,Business Owner,"42, Dubey Zila, HSR Layout",None,354005
+8,FIR-2025-08-0008,VIC-0008,Usha Rani,57,Female,Security Guard,"235, Bhat Path, Rajajinagar",None,0
+9,FIR-2023-07-0009,VIC-0009,Santosh Verma,74,Male,Shopkeeper,"481, Om Road, Yelahanka",Grievous,0
+10,FIR-2024-07-0010,VIC-0010,Basavaraju K,68,Male,Farmer,"23, Rajagopal Nagar, Whitefield",Grievous,334030
+11,FIR-2022-14-0011,VIC-0011,Peter Fernandes,38,Male,Government Employee,"283, Shukla Marg, Yelahanka",Fatal,0
+12,FIR-2025-12-0012,VIC-0012,Kavitha Devi,26,Female,Driver,"401, Mangat Chowk, Mangaluru",Minor,0
+13,FIR-2023-02-0013,VIC-0013,Irfan Pasha,32,Male,Mechanic,"329, Mitra Street, Kalaburagi",Fatal,442321
+14,FIR-2025-09-0014,VIC-0014,Fatima Begum,42,Female,Retired,"262, Sharaf Path, Malleshwaram",Fatal,99656
+15,FIR-2025-17-0015,VIC-0015,Zareena Pasha,59,Female,Security Guard,"284, Dubey Street, Yelahanka",Minor,493021
+16,FIR-2023-20-0016,VIC-0016,Sudha Murthy,47,Female,Domestic Worker,"407, Narayanan Street, HSR Layout",None,0
+17,FIR-2023-08-0017,VIC-0017,Anita Rodrigues,69,Female,Software Engineer,"234, Biswas, Mangaluru",Minor,201315
+18,FIR-2024-01-0018,VIC-0018,Lakshmi Bai,50,Female,Unemployed,"470, Rattan Nagar, Malleshwaram",Fatal,0
+19,FIR-2024-15-0019,VIC-0019,Mumtaz Banu,19,Female,Security Guard,"121, Garg Street, Electronic City",Grievous,283195
+20,FIR-2024-03-0020,VIC-0020,Shivakumar B,34,Male,Plumber,"437, Kari Nagar, Mangaluru",Minor,143096
+21,FIR-2024-13-0021,VIC-0021,Suresh Gowda,31,Male,Plumber,"168, Karan Zila, Jayanagar",Fatal,399103
+22,FIR-2025-16-0022,VIC-0022,Ganesh Hegde,45,Male,Shopkeeper,"289, Patil Zila, Jayanagar",Fatal,402075
+23,FIR-2022-06-0023,VIC-0023,Basavaraju K,57,Male,Mechanic,"36, Chopra Street, Kalaburagi",Grievous,0
+24,FIR-2025-12-0024,VIC-0024,Anil Kumar,71,Male,Street Vendor,"125, Srivastava Path, Hubballi",Fatal,259158
+25,FIR-2023-09-0025,VIC-0025,Mahesh Reddy,33,Male,Unemployed,"208, Singhal Ganj, Indiranagar",Grievous,193472
+26,FIR-2023-09-0026,VIC-0026,Saleem Ahmed,49,Male,Electrician,"99, Pant, Jayanagar",Fatal,0
+27,FIR-2023-07-0027,VIC-0027,Ganesh Hegde,32,Male,Auto Rickshaw Driver,"499, Dutt Road, Koramangala",Grievous,66206
+28,FIR-2023-01-0028,VIC-0028,Praveen Singh,55,Male,Auto Rickshaw Driver,"78, Golla Street, Yelahanka",Grievous,0
+29,FIR-2025-14-0029,VIC-0029,Prasad Shetty,31,Male,Software Engineer,"81, Bedi Path, Indiranagar",Minor,82068
+30,FIR-2025-08-0030,VIC-0030,Ganesh Hegde,73,Male,Farmer,"424, Chatterjee Road, Yelahanka",None,0
+31,FIR-2022-10-0031,VIC-0031,Manjunath S,53,Male,Farmer,"14, Hayer Road, Hebbal",Minor,438283
+32,FIR-2022-09-0032,VIC-0032,Fatima Begum,57,Female,Shopkeeper,"440, Lal, HSR Layout",Grievous,259768
+33,FIR-2024-18-0033,VIC-0033,Irfan Pasha,40,Male,Business Owner,"423, Raval, Whitefield",Fatal,98347
+34,FIR-2023-15-0034,VIC-0034,Meena Kumari,29,Female,Shopkeeper,"237, Buch Marg, Malleshwaram",Minor,375706
+35,FIR-2023-16-0035,VIC-0035,Santosh Verma,61,Male,Security Guard,"429, Nair Chowk, Shivamogga",Fatal,234119
+36,FIR-2024-18-0036,VIC-0036,George Rodrigues,66,Male,Plumber,"198, Prashad Nagar, Yelahanka",Fatal,66189
+37,FIR-2024-15-0037,VIC-0037,Ganesh Hegde,19,Male,Domestic Worker,"401, Pall Street, Electronic City",Grievous,208395
+38,FIR-2023-18-0038,VIC-0038,Roshan Crasta,21,Male,Street Vendor,"86, Varghese, Marathahalli",None,0
+39,FIR-2023-14-0039,VIC-0039,Hanumantha Reddy,55,Male,Farmer,"236, Krishnamurthy Chowk, Electronic City",None,243926
+40,FIR-2023-12-0040,VIC-0040,Santosh Verma,59,Male,Security Guard,"12, Batta Marg, Mysuru South",Grievous,0
+41,FIR-2023-16-0041,VIC-0041,Usha Rani,55,Female,Shopkeeper,"463, Prasad Chowk, Koramangala",Grievous,17492
+42,FIR-2023-03-0042,VIC-0042,Sherly D'Souza,47,Female,Farmer,"426, Bala Street, HSR Layout",Grievous,495026
+43,FIR-2024-11-0043,VIC-0043,Abdul Rasheed,40,Male,Teacher,"188, Acharya Road, Hebbal",Fatal,0
+44,FIR-2024-09-0044,VIC-0044,Kiran Raj,71,Male,Teacher,"168, Dyal Chowk, Ballari",Minor,333134
+45,FIR-2022-04-0045,VIC-0045,Ravi Shankar,71,Male,Teacher,"70, Subramaniam Path, Mysuru South",Fatal,497748
+46,FIR-2025-05-0046,VIC-0046,Cecilia Fernandes,72,Female,Mechanic,"32, Raj Marg, Mysuru South",Grievous,0
+47,FIR-2022-20-0047,VIC-0047,Mahesh Reddy,68,Male,Teacher,"107, Behl Circle, Shivamogga",Minor,122158
+48,FIR-2022-18-0048,VIC-0048,Lakshmi Bai,23,Female,Painter,"270, Gade Chowk, Malleshwaram",None,407904
+49,FIR-2022-08-0049,VIC-0049,Zareena Pasha,42,Female,Shopkeeper,"252, Sharaf Marg, Hubballi",None,168879
+50,FIR-2025-11-0050,VIC-0050,Basavaraju K,21,Male,Shopkeeper,"437, Kari Nagar, Tumakuru",Minor,465615
+51,FIR-2024-15-0051,VIC-0051,Anil Kumar,38,Male,Carpenter,"352, Nath Road, Belagavi",None,0
+52,FIR-2025-12-0052,VIC-0052,Praveen Singh,47,Male,Student,"80, Kata Zila, Belagavi",Minor,183560
+53,FIR-2024-19-0053,VIC-0053,Praveen Singh,57,Male,Plumber,"36, Bahl Marg, Yelahanka",None,0
+54,FIR-2025-11-0054,VIC-0054,Sudha Murthy,63,Female,Business Owner,"59, Thaker Ganj, Mysuru North",Fatal,0
+55,FIR-2023-10-0055,VIC-0055,Rajesh Kumar,46,Male,Painter,"90, Sagar Path, Yelahanka",Fatal,120644
+56,FIR-2024-13-0056,VIC-0056,Manjunath S,25,Male,Retired,"236, Nagarajan Zila, Mysuru North",None,55502
+57,FIR-2023-03-0057,VIC-0057,Mohammed Imran,22,Male,Business Owner,"262, Goyal Chowk, Jayanagar",Grievous,429364
+58,FIR-2022-09-0058,VIC-0058,Hanumantha Reddy,19,Male,Domestic Worker,"227, Borra Circle, Marathahalli",Grievous,184519
+59,FIR-2022-15-0059,VIC-0059,Mohammed Imran,27,Male,Driver,"310, Gade Road, Belagavi",Minor,236203
+60,FIR-2023-06-0060,VIC-0060,Manjunath S,21,Male,Teacher,"348, Sachdeva, Mysuru South",Grievous,0
+61,FIR-2023-05-0061,VIC-0061,Cecilia Fernandes,39,Female,Driver,"417, Sur Circle, Yelahanka",None,221986
+62,FIR-2023-10-0062,VIC-0062,Anita Rodrigues,23,Female,Retired,"193, Doshi Path, Yelahanka",Minor,0
+63,FIR-2025-14-0063,VIC-0063,Praveen Singh,43,Male,Street Vendor,"394, Deo Street, Marathahalli",Fatal,219498
+64,FIR-2025-09-0064,VIC-0064,Meena Kumari,75,Female,Unemployed,"419, Bhattacharyya Circle, Hubballi",Grievous,217525
+65,FIR-2024-13-0065,VIC-0065,Mohammed Imran,36,Male,Carpenter,"71, Radhakrishnan Zila, Koramangala",Grievous,247702
+66,FIR-2025-07-0066,VIC-0066,Anita Rodrigues,49,Female,Daily Wage Labourer,"324, Varty Street, Kalaburagi",Minor,152710
+67,FIR-2023-19-0067,VIC-0067,Mohammed Imran,39,Male,Mechanic,"130, Bir Street, Whitefield",Grievous,180775
+68,FIR-2022-19-0068,VIC-0068,Santosh Verma,27,Male,Auto Rickshaw Driver,"406, Badami Street, Jayanagar",None,162569
+69,FIR-2022-10-0069,VIC-0069,Zareena Pasha,62,Female,Street Vendor,"459, Gill Ganj, Mysuru South",Grievous,260153
+70,FIR-2022-17-0070,VIC-0070,Santosh Verma,35,Male,Shopkeeper,"41, Srinivasan Chowk, Rajajinagar",Grievous,315947
+71,FIR-2022-12-0071,VIC-0071,Abdul Rasheed,65,Male,Street Vendor,"18, Chawla Road, Yelahanka",None,0
+72,FIR-2025-19-0072,VIC-0072,Anil Kumar,30,Male,Shopkeeper,"14, Murty Road, HSR Layout",Fatal,478959
+73,FIR-2025-15-0073,VIC-0073,Sabeena Khan,60,Female,Software Engineer,"282, Tailor Road, Tumakuru",Grievous,446358
+74,FIR-2024-06-0074,VIC-0074,Xavier D'Souza,46,Male,Daily Wage Labourer,"185, Raj Street, Tumakuru",Grievous,289221
+75,FIR-2024-13-0075,VIC-0075,Basavaraju K,47,Male,Auto Rickshaw Driver,"426, Sethi Chowk, Malleshwaram",Minor,84917
+76,FIR-2023-10-0076,VIC-0076,Kiran Raj,61,Male,Retired,"173, Roy Street, Shivamogga",None,14875
+77,FIR-2024-20-0077,VIC-0077,Xavier D'Souza,66,Male,Plumber,"153, Suri Ganj, Hubballi",None,82879
+78,FIR-2023-20-0078,VIC-0078,Anil Kumar,43,Male,Unemployed,"73, Mani, Malleshwaram",None,0
+79,FIR-2023-11-0079,VIC-0079,Hanumantha Reddy,30,Male,Student,"299, Keer Street, Mysuru North",None,0
+80,FIR-2022-10-0080,VIC-0080,Cecilia Fernandes,33,Female,Software Engineer,"198, Sarraf Marg, Kalaburagi",Fatal,146654
+81,FIR-2024-04-0081,VIC-0081,Farukh Khan,36,Male,Domestic Worker,"266, Chawla Chowk, Hubballi",Minor,270273
+82,FIR-2025-06-0082,VIC-0082,Santosh Verma,65,Male,Daily Wage Labourer,"306, Konda Chowk, Belagavi",Grievous,410467
+83,FIR-2022-19-0083,VIC-0083,Usha Rani,41,Female,Student,"211, Chad, Kalaburagi",Fatal,385790
+84,FIR-2025-17-0084,VIC-0084,Irfan Pasha,70,Male,Farmer,"313, Warrior Circle, Belagavi",Minor,146279
+85,FIR-2025-10-0085,VIC-0085,George Rodrigues,74,Male,Farmer,"148, Seshadri Nagar, Malleshwaram",Fatal,206848
+86,FIR-2024-03-0086,VIC-0086,Suresh Gowda,57,Male,Business Owner,"116, Sahni Circle, Indiranagar",None,0
+87,FIR-2025-05-0087,VIC-0087,Rekha Gowda,74,Female,Auto Rickshaw Driver,"429, Srivastava Nagar, Mysuru South",Fatal,0
+88,FIR-2023-20-0088,VIC-0088,Anil Kumar,60,Male,Electrician,"8, Kulkarni Road, Rajajinagar",Grievous,397034
+89,FIR-2024-13-0089,VIC-0089,Ganesh Hegde,45,Male,Driver,"480, Vohra Zila, Indiranagar",None,0
+90,FIR-2022-19-0090,VIC-0090,Sabeena Khan,54,Female,Unemployed,"113, Chand, Yelahanka",Fatal,0
+91,FIR-2025-18-0091,VIC-0091,Prasad Shetty,51,Male,Teacher,"77, Date Chowk, HSR Layout",Grievous,231651
+92,FIR-2024-16-0092,VIC-0092,Rajesh Kumar,40,Male,Farmer,"419, Sandal Path, Whitefield",Minor,23744
+93,FIR-2023-10-0093,VIC-0093,Roshan Crasta,37,Male,Shopkeeper,"92, Keer Ganj, Tumakuru",Fatal,381607
+94,FIR-2024-18-0094,VIC-0094,Mahesh Reddy,21,Male,Retired,"18, Mallick Path, Hubballi",None,0
+95,FIR-2022-07-0095,VIC-0095,Lokesh Gowda,29,Male,Painter,"154, Bora Street, Electronic City",None,310203
+96,FIR-2023-16-0096,VIC-0096,Roshan Crasta,29,Male,Security Guard,"440, Mane Road, Yelahanka",Fatal,294852
+97,FIR-2023-13-0097,VIC-0097,Sabeena Khan,20,Female,Teacher,"371, Mahal Circle, Jayanagar",None,0
+98,FIR-2024-18-0098,VIC-0098,Anitha S,50,Female,Driver,"398, Nagar Zila, Marathahalli",Fatal,340116
+99,FIR-2024-17-0099,VIC-0099,Anil Kumar,50,Male,Government Employee,"297, Upadhyay Road, Mangaluru",Grievous,0
+100,FIR-2025-08-0100,VIC-0100,Saleem Ahmed,46,Male,Street Vendor,"87, Sachdeva Road, Mysuru North",Minor,0

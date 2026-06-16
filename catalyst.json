@@ -1,0 +1,10 @@
+{
+  "client": {
+    "source": "frontend/out"
+  },
+  "appsail": {
+    "name": "backend",
+    "type": "custom",
+    "image_source": "docker://ksp-backend:latest"
+  }
+}

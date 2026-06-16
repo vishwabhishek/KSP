@@ -1,0 +1,33 @@
+# Python environment
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node environment
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Database & Storage
+data/crime.db
+data/chroma_db/
+.hf_cache/
+
+# Environment Secrets
+.env
+*.env
+.env.local
+.env.production
+.env.development
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Large Datasets
+data copy/ksp_crime_cases_100k.csv

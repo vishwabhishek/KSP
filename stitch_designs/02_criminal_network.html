@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KSP AI - Network Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8c909f",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary": "#bcc7de",
+                        "surface-container-high": "#1c2b3c",
+                        "surface": "#051424",
+                        "on-error": "#690005",
+                        "on-primary": "#002e6a",
+                        "secondary": "#c3c6cf",
+                        "tertiary-fixed-dim": "#bcc7de",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "surface-container-lowest": "#010f1f",
+                        "primary-fixed-dim": "#adc6ff",
+                        "primary": "#adc6ff",
+                        "inverse-surface": "#d4e4fa",
+                        "on-secondary": "#2d3137",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-tint": "#adc6ff",
+                        "secondary-container": "#454950",
+                        "on-tertiary-container": "#1f2a3c",
+                        "surface-container-highest": "#273647",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-dim": "#051424",
+                        "primary-container": "#4d8eff",
+                        "on-tertiary-fixed": "#111c2d",
+                        "on-tertiary": "#263143",
+                        "on-secondary-fixed": "#181c22",
+                        "error": "#ffb4ab",
+                        "on-background": "#d4e4fa",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "tertiary-container": "#8691a7",
+                        "surface-container": "#122131",
+                        "inverse-primary": "#005ac2",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-variant": "#273647",
+                        "on-primary-container": "#00285d",
+                        "on-primary-fixed": "#001a42",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#d8e3fb",
+                        "outline-variant": "#424754",
+                        "inverse-on-surface": "#233143",
+                        "surface-bright": "#2c3a4c",
+                        "on-surface": "#d4e4fa",
+                        "on-secondary-container": "#b5b8c1",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#dfe2eb",
+                        "background": "#051424"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "gutter": "16px",
+                        "component-padding-x": "12px",
+                        "unit": "4px",
+                        "component-padding-y": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "data-numeric": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "code-terminal": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-numeric": ["16px", { "lineHeight": "1.0", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "code-terminal": ["13px", { "lineHeight": "1.6", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(5, 20, 36, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .node-glow-blue { box-shadow: 0 0 15px 2px rgba(173, 198, 255, 0.5); }
+        .node-glow-red { box-shadow: 0 0 15px 2px rgba(255, 180, 171, 0.5); }
+        .node-glow-green { box-shadow: 0 0 15px 2px rgba(188, 199, 222, 0.5); } /* Using tertiary for green-ish proxy in strict palette */
+        .node-glow-yellow { box-shadow: 0 0 15px 2px rgba(195, 198, 207, 0.5); } /* Using secondary for yellow-ish proxy */
+        
+        .pulse-path {
+            stroke-dasharray: 5, 5;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 1000; }
+        }
+        
+        /* Ensure specific component styling */
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen overflow-hidden flex font-body-base">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 border-r border-outline-variant backdrop-blur-xl bg-opacity-80 bg-surface text-primary z-40 py-container-margin px-component-padding-x">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant shrink-0">
+<span class="material-symbols-outlined text-primary">local_police</span>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg font-bold text-primary tracking-tighter" style="font-size: 20px; line-height: 1;">KSP INTELLIGENCE</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">CRIME ANALYTICS HUB</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">database</span>
+                FIR Database
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">person_search</span>
+                Criminals
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">record_voice_over</span>
+                Victims
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-primary font-bold border-r-2 border-primary bg-primary/5 hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+                Network Analysis
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">map</span>
+                Crime Map
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">online_prediction</span>
+                Predictions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">description</span>
+                Reports
+            </a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- TopNavBar (Hidden on Mobile, adjusted for Sidebar on Web) -->
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 text-primary border-b border-outline-variant backdrop-blur-md z-30 items-center justify-between px-gutter">
+<div class="flex items-center">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface mr-8">KSP AI</span>
+<div class="relative focus-within:ring-1 focus-within:ring-primary rounded-DEFAULT">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-highest border-none text-body-sm text-on-surface pl-10 pr-4 py-1.5 rounded-DEFAULT w-64 focus:ring-0 placeholder:text-on-surface-variant" placeholder="Search entity or node ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all mr-2">
+<span class="material-symbols-outlined">comment</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline overflow-hidden">
+<img alt="USER_ADMIN_01" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a serious-looking intelligence operative in a dimly lit, high-tech command center. The lighting is cool and blue-toned, reflecting off a tactical uniform. The mood is intense and focused, embodying a professional law enforcement context. The background features blurred, glowing screens indicative of advanced data analysis software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjD8wWI9whoSFNmtlsV2Tx7LD16ZXQgb5jA0hvhIT4KUqcV5mTMRy52T4hYwjFuqKBE_tJT1V687leUmydxM9fZHgzNgAm4Vxitf9_fPVQj5CHuvSq6uLn4MuONgXAUBJZAY7bnS5_GVN42PV2_qrOkF6fjOKobta9UZUKPIdUqdhjuCvpw8NRq5TuxOp6z4MGxAVYyCP_YvecPE_DrI6_QBm-oALBECLd0zKhXTg8JHsI3Esi0q0EKmKVQ0clFoWFaXfNCrBcafgN"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex w-full md:pl-64 md:pt-16 h-full relative bg-surface-container-lowest">
+<!-- Network Canvas -->
+<div class="flex-1 relative overflow-hidden" id="network-container">
+<!-- Grid Background -->
+<div class="absolute inset-0" style="background-image: radial-gradient(rgba(140, 144, 159, 0.2) 1px, transparent 1px); background-size: 30px 30px;"></div>
+<!-- SVG Network Graph (Mockup) -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 1000 800">
+<defs>
+<filter height="140%" id="glow-blue" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="4"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+<filter height="140%" id="glow-red" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="4"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Connections -->
+<line class="pulse-path" opacity="0.6" stroke="#adc6ff" stroke-width="3" x1="300" x2="600" y1="400" y2="350"></line>
+<line opacity="0.4" stroke="#8691a7" stroke-width="1.5" x1="600" x2="750" y1="350" y2="500"></line>
+<line opacity="0.8" stroke="#ffb4ab" stroke-width="4" x1="600" x2="650" y1="350" y2="200"></line>
+<line opacity="0.5" stroke="#c3c6cf" stroke-width="2" x1="300" x2="400" y1="400" y2="600"></line>
+<line opacity="0.3" stroke="#8691a7" stroke-dasharray="4,4" stroke-width="1" x1="400" x2="750" y1="600" y2="500"></line>
+<!-- Nodes -->
+<!-- Person A (Blue - Primary) -->
+<g class="cursor-pointer" transform="translate(600, 350)">
+<circle fill="#00285d" filter="url(#glow-blue)" r="24" stroke="#adc6ff" stroke-width="2"></circle>
+<text fill="#adc6ff" font-family="Material Symbols Outlined" font-size="24" text-anchor="middle" x="0" y="5">person</text>
+<text fill="#d4e4fa" font-family="Inter" font-size="12" font-weight="600" text-anchor="middle" x="0" y="40">Person A</text>
+<text fill="#c2c6d6" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="0" y="55">ID: 8492-AX</text>
+</g>
+<!-- XYZ Gang (Red - Error/Alert) -->
+<g class="cursor-pointer" transform="translate(650, 200)">
+<circle fill="#690005" filter="url(#glow-red)" r="30" stroke="#ffb4ab" stroke-width="2"></circle>
+<text fill="#ffb4ab" font-family="Material Symbols Outlined" font-size="24" text-anchor="middle" x="0" y="5">groups</text>
+<text fill="#ffdad6" font-family="Inter" font-size="12" font-weight="600" text-anchor="middle" x="0" y="45">XYZ Gang</text>
+</g>
+<!-- Location X (Green/Tertiary proxy) -->
+<g class="cursor-pointer hover:opacity-80" transform="translate(300, 400)">
+<circle fill="#111c2d" r="20" stroke="#bcc7de" stroke-width="2"></circle>
+<text fill="#bcc7de" font-family="Material Symbols Outlined" font-size="20" text-anchor="middle" x="0" y="5">location_on</text>
+<text fill="#d4e4fa" font-family="Inter" font-size="12" text-anchor="middle" x="0" y="35">Location X</text>
+</g>
+<!-- Bank Account (Yellow/Secondary proxy) -->
+<g class="cursor-pointer hover:opacity-80" transform="translate(400, 600)">
+<circle fill="#181c22" r="18" stroke="#c3c6cf" stroke-width="2"></circle>
+<text fill="#c3c6cf" font-family="Material Symbols Outlined" font-size="18" text-anchor="middle" x="0" y="5">account_balance</text>
+<text fill="#d4e4fa" font-family="Inter" font-size="12" text-anchor="middle" x="0" y="35">Account #4492</text>
+</g>
+<!-- Vehicle (Another node) -->
+<g class="cursor-pointer hover:opacity-80" transform="translate(750, 500)">
+<circle fill="#1f2a3c" r="18" stroke="#8691a7" stroke-width="1.5"></circle>
+<text fill="#8691a7" font-family="Material Symbols Outlined" font-size="18" text-anchor="middle" x="0" y="5">directions_car</text>
+<text fill="#c2c6d6" font-family="Inter" font-size="12" text-anchor="middle" x="0" y="35">KA-01-EF-4421</text>
+</g>
+</svg>
+<!-- Map Controls / Floating Toolbar -->
+<div class="absolute bottom-6 left-6 flex flex-col gap-2 glass-panel p-2 rounded-lg">
+<button class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+<div class="w-full h-px bg-outline-variant"></div>
+<button class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<div class="w-full h-px bg-outline-variant"></div>
+<button class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">filter_center_focus</span>
+</button>
+</div>
+<!-- Filters Overlay -->
+<div class="absolute top-6 left-6 glass-panel rounded-lg p-4 w-64">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span class="font-label-caps text-label-caps">FILTERS</span>
+</div>
+<div class="space-y-4">
+<div>
+<label class="font-body-sm text-body-sm text-on-surface-variant block mb-1">Connection Type</label>
+<select class="w-full bg-surface-container border border-outline-variant text-on-surface font-body-sm rounded p-1.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>All Interactions</option>
+<option>Financial Transfer</option>
+<option>Co-defendant</option>
+<option>Shared Location</option>
+</select>
+</div>
+<div>
+<label class="font-body-sm text-body-sm text-on-surface-variant block mb-1">Timeline View</label>
+<div class="flex gap-2">
+<input class="w-1/2 bg-surface-container border border-outline-variant text-on-surface font-body-sm rounded p-1.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-[10px]" type="date"/>
+<input class="w-1/2 bg-surface-container border border-outline-variant text-on-surface font-body-sm rounded p-1.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-[10px]" type="date"/>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-primary focus:ring-offset-surface" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Show Labels</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Details Sidebar (Right Panel) -->
+<aside class="w-80 border-l border-outline-variant glass-panel flex flex-col z-20 h-full">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">memory</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">AI Analysis</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="p-4 overflow-y-auto flex-1">
+<!-- Selected Context -->
+<div class="mb-6">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2 block">SELECTED LINK</span>
+<div class="flex items-center gap-2 bg-surface-container-high p-2 rounded-DEFAULT border border-outline-variant">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center border border-primary shrink-0">
+<span class="material-symbols-outlined text-[12px] text-primary">person</span>
+</div>
+<span class="font-body-sm text-body-sm truncate text-on-surface flex-1">Person A</span>
+<span class="material-symbols-outlined text-[14px] text-outline-variant shrink-0">sync_alt</span>
+<div class="w-6 h-6 rounded-full bg-tertiary/20 flex items-center justify-center border border-tertiary shrink-0">
+<span class="material-symbols-outlined text-[12px] text-tertiary">location_on</span>
+</div>
+<span class="font-body-sm text-body-sm truncate text-on-surface flex-1">Location X</span>
+</div>
+</div>
+<!-- AI Explanation -->
+<div class="mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-primary">RELATIONSHIP EXPLANATION</span>
+</div>
+<div class="bg-[#010f1f] border border-outline-variant rounded-DEFAULT p-3 font-code-terminal text-code-terminal text-on-surface-variant">
+<span class="text-tertiary">[14:02] KSP_AI &gt;</span><br/>
+<p class="mt-1 leading-relaxed">
+                            Both entities appeared in 3 distinct robbery FIRs between Jan–March 2026. Device ping history places <span class="text-primary font-bold">Person A</span> at <span class="text-tertiary font-bold">Location X</span> within 15 minutes of reported incident times. 
+                        </p>
+<p class="mt-2 text-error">Confidence Score: 87%</p>
+</div>
+</div>
+<!-- Telemetry / Stats -->
+<div class="space-y-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant block">METADATA</span>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Connection Type</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Physical Proximity</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">First Observed</span>
+<span class="font-data-numeric text-data-numeric text-on-surface text-sm">2026-01-14</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last Observed</span>
+<span class="font-data-numeric text-data-numeric text-on-surface text-sm">2026-03-22</span>
+</div>
+<div class="flex justify-between items-center pb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">FIR References</span>
+<div class="flex gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container border border-outline-variant rounded text-[10px] font-data-numeric text-primary">FIR-26-042</span>
+<span class="px-1.5 py-0.5 bg-surface-container border border-outline-variant rounded text-[10px] font-data-numeric text-primary">FIR-26-089</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary font-body-base font-semibold py-2 rounded-DEFAULT hover:brightness-110 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">summarize</span>
+                    Generate Brief
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant z-40 flex justify-around py-2 pb-safe">
+<!-- Suppressed for brevity, assuming Web view based on complexity of request -->
+<div class="p-4 text-center text-on-surface-variant font-body-sm">
+            Mobile layout restricted. Use desktop for network analysis.
+        </div>
+</nav>
+<!-- BottomNavBar Label Icon (FAB style from JSON) -->
+<div class="fixed bottom-8 right-8 rounded-full w-auto px-6 py-4 bg-primary dark:bg-primary shadow-[0_0_20px_rgba(173,198,255,0.3)] shadow-lg z-50 flex items-center justify-center hover:brightness-110 hover:scale-105 transition-all active:scale-95 cursor-pointer">
+<div class="flex items-center gap-2 text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-caps text-label-caps">Ask KSP AI</span>
+</div>
+</div>
+</body></html>

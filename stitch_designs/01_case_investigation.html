@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KSP AI | CASE: FIR 45892</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(18, 33, 49, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glow-primary {
+            box-shadow: 0 0 15px rgba(173, 198, 255, 0.15);
+        }
+        .alert-glow {
+            box-shadow: 0 0 15px rgba(255, 180, 171, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #051424;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424754;
+            border-radius: 2px;
+        }
+        .timeline-line {
+            background: linear-gradient(180deg, #adc6ff 0%, #424754 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dfe2eb",
+                        "surface-dim": "#051424",
+                        "secondary-container": "#454950",
+                        "tertiary-fixed": "#d8e3fb",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#0d1c2d",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "surface-container-lowest": "#010f1f",
+                        "on-primary-container": "#00285d",
+                        "outline": "#8c909f",
+                        "outline-variant": "#424754",
+                        "on-secondary-container": "#b5b8c1",
+                        "inverse-surface": "#d4e4fa",
+                        "surface-container": "#122131",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#051424",
+                        "tertiary-fixed-dim": "#bcc7de",
+                        "on-primary": "#002e6a",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "tertiary-container": "#8691a7",
+                        "surface": "#051424",
+                        "inverse-primary": "#005ac2",
+                        "on-primary-fixed-variant": "#004395",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#111c2d",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "on-error": "#690005",
+                        "surface-tint": "#adc6ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary-container": "#4d8eff",
+                        "on-primary-fixed": "#001a42",
+                        "on-tertiary-container": "#1f2a3c",
+                        "tertiary": "#bcc7de",
+                        "surface-container-high": "#1c2b3c",
+                        "on-secondary": "#2d3137",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary": "#263143",
+                        "on-secondary-fixed": "#181c22",
+                        "inverse-on-surface": "#233143",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#c3c6cf",
+                        "primary": "#adc6ff",
+                        "on-surface": "#d4e4fa",
+                        "surface-variant": "#273647",
+                        "surface-container-highest": "#273647",
+                        "on-background": "#d4e4fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "component-padding-y": "8px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "component-padding-x": "12px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "data-numeric": ["JetBrains Mono"],
+                        "code-terminal": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "data-numeric": ["16px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "code-terminal": ["13px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "body-sm": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-base overflow-hidden">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 border-r border-outline-variant backdrop-blur-xl bg-opacity-80 bg-surface dark:bg-surface flex flex-col h-full py-container-margin px-component-padding-x z-30">
+<div class="mb-10 px-2">
+<h1 class="font-display-lg text-display-lg font-bold text-primary tracking-tighter">KSP INTELLIGENCE</h1>
+<p class="font-label-caps text-[10px] text-on-surface-variant tracking-widest mt-1 uppercase">CRIME ANALYTICS HUB</p>
+</div>
+<div class="flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold border-r-2 border-primary bg-primary/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">database</span>
+                FIR Database
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">person_search</span>
+                Criminals
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">record_voice_over</span>
+                Victims
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">hub</span>
+                Network Analysis
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+                Crime Map
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">online_prediction</span>
+                Predictions
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto p-4 glass-panel rounded-xl flex items-center gap-3">
+<img alt="KSP Logo" class="w-8 h-8 rounded bg-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiFjBnXoC0tMN67DsyKyIpAt6m49iHn4K0KWMjE2HCeq8nYvVeHLAKczY5vQ8oYfhFJaTvJcyJsvcKpGztjcn7vUeSzh8q4HH3x1aq0XY4YuBej6_-wjy8ipwXcTzcz-2rtxEaCMQuv-fYV0Rgo2hBSM1aEtbLbHp9PssYBLuCszEPYxgTWBau60R2IFe5YWw_M7LUmKQBhijSiJIe3AR_CedaQXkb3z-WI8_iy73j__fl6m2VS1Rml-RnddE6B4hDJyYn5VOHb0O1"/>
+<div>
+<p class="font-label-caps text-on-surface text-[10px]">OPERATOR</p>
+<p class="font-data-numeric text-[12px] text-primary">ADMIN_NODE_01</p>
+</div>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 dark:bg-surface/80 border-b border-outline-variant backdrop-blur-md flex items-center justify-between px-gutter z-20">
+<div class="flex items-center gap-4">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">KSP AI</div>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center bg-surface-container px-3 py-1.5 rounded border border-outline-variant focus-within:ring-1 focus-within:ring-primary">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none outline-none text-body-sm font-code-terminal w-64 placeholder:text-outline" placeholder="CASE: FIR 45892" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all rounded">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all rounded">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all rounded">
+<span class="material-symbols-outlined">comment</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant">
+<img alt="USER_ADMIN_01" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsHrQbUwwMCWOXovsLZNYXEIA_qVeVA_F_urUulDXEKXZCKtFuZYU_lEZYT0nvj1SYB0BRlgS5Ho2auo9HhHY8o1CA5__qSUjQWCtdqdVRRMWy_lE9vqY2--yJgHb4sqKNGvjD03Ym7cR58uMrduchHB4Ov8uGc0yDFbjADjoF7z4qPFEFwzGLQDtkm7ZDr5TzPE7x3RHpLtzWkfMsgM_72QyS2d61mvntLupk5K0kZ8vHKGa4SK5wZGQschFfmwt8Dzab6luNksyd"/>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="ml-64 mt-16 p-container-margin h-[calc(100vh-64px)] overflow-hidden grid grid-cols-12 gap-gutter relative">
+<!-- Left Column: Case Overview & Timeline -->
+<section class="col-span-3 flex flex-col gap-gutter overflow-y-auto pr-2">
+<!-- Case Header -->
+<div class="glass-panel p-component-padding-x py-component-padding-y rounded-lg border-l-4 border-primary">
+<p class="font-label-caps text-primary text-[10px] mb-1">ACTIVE INVESTIGATION</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">FIR 45892</h2>
+<p class="font-body-sm text-on-surface-variant mt-1">High-Value Grand Larceny</p>
+</div>
+<!-- Investigation Timeline -->
+<div class="glass-panel rounded-lg flex-1 flex flex-col p-component-padding-x py-4 overflow-hidden">
+<h3 class="font-label-caps text-on-surface-variant mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span>
+                    INVESTIGATION TIMELINE
+                </h3>
+<div class="relative flex-1 overflow-y-auto px-2">
+<div class="absolute left-3 top-0 bottom-0 w-[1px] timeline-line"></div>
+<div class="flex flex-col gap-8 relative">
+<!-- Step 1 -->
+<div class="relative pl-8">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<p class="font-data-numeric text-[12px] text-primary">JAN 14, 2025</p>
+<p class="font-body-base font-bold text-on-surface mt-0.5">Theft Reported</p>
+<p class="font-body-sm text-on-surface-variant mt-1">Initial FIR filed at MG Road Station. Incident at Jewelry Hub.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-8">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<p class="font-data-numeric text-[12px] text-primary">JAN 16, 2025</p>
+<p class="font-body-base font-bold text-on-surface mt-0.5">Evidence Collected</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-surface-variant px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant border border-outline-variant">CCTV_4K</span>
+<span class="bg-surface-variant px-2 py-0.5 rounded text-[10px] font-label-caps text-on-surface-variant border border-outline-variant">FORENSICS</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-8">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<p class="font-data-numeric text-[12px] text-primary">JAN 19, 2025</p>
+<p class="font-body-base font-bold text-on-surface mt-0.5">Suspect Identified</p>
+<p class="font-body-sm text-on-surface-variant mt-1">Facial recognition match: RAJU_V_452.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative pl-8">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-error ring-4 ring-error/20"></div>
+<p class="font-data-numeric text-[12px] text-error">JAN 22, 2025</p>
+<p class="font-body-base font-bold text-error mt-0.5">Arrest Made</p>
+<p class="font-body-sm text-on-surface-variant mt-1">Location: Brigade Road. Apprehended by Delta Unit.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Center Column: Digital Case Board & Evidence -->
+<section class="col-span-6 flex flex-col gap-gutter">
+<!-- Digital Case Board Area -->
+<div class="glass-panel rounded-lg flex-1 relative overflow-hidden flex flex-col">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-label-caps text-on-surface-variant">DIGITAL CASE BOARD</h3>
+<div class="flex gap-2">
+<button class="text-[10px] font-label-caps px-2 py-1 bg-surface-variant rounded border border-outline-variant">VIEW: NETWORK</button>
+<button class="text-[10px] font-label-caps px-2 py-1 bg-primary text-on-primary rounded">VIEW: NODES</button>
+</div>
+</div>
+<div class="flex-1 relative bg-surface-container-lowest/50">
+<!-- Network Graph Representation (CSS Drawing) -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
+<div class="w-96 h-96 border border-primary/20 rounded-full flex items-center justify-center">
+<div class="w-64 h-64 border border-primary/30 rounded-full flex items-center justify-center">
+<div class="w-32 h-32 border border-primary/50 rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Asymmetric Node Placements -->
+<div class="absolute top-1/4 left-1/4 glass-panel p-2 rounded-lg border-primary/40 flex items-center gap-3 scale-90">
+<img alt="Suspect" class="w-10 h-10 rounded-full border-2 border-error" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEBzFOvjSFUSdA9x_WLegibmInPA7y47AcR-eh1q6N4WxOj1l2_bqqrqA9eXuKovDLv-53Fq9D5bj17bmQB4HYaipMisBrMVKWbZ8QDTS-ni1P2zcx9tBY3p7TpuGYQDRJQhA3WxdNQR1cougEaAdB1xCnoSZbq8BClPBDeXIy-YDRjOZe9EgzNd0Bz30kmlHOMbn3p_dNoZisO2TaJ6aRHHLFKf1qeNWbiSNEvafF_QRRjN6yYYMtxInxDw2YyoxmwvaMRxhX7HsX"/>
+<div>
+<p class="font-body-sm font-bold">Raju V.</p>
+<p class="text-[10px] text-error font-data-numeric">PRIMARY</p>
+</div>
+</div>
+<div class="absolute top-1/2 right-1/4 glass-panel p-2 rounded-lg border-outline-variant flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<p class="font-body-sm font-bold">Brigade Rd</p>
+<p class="text-[10px] text-on-surface-variant font-data-numeric">LOC_ID_88</p>
+</div>
+</div>
+<div class="absolute bottom-1/4 left-1/3 glass-panel p-2 rounded-lg border-outline-variant flex items-center gap-3 scale-75">
+<div class="w-10 h-10 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div>
+<p class="font-body-sm font-bold">Call Logs</p>
+<p class="text-[10px] text-on-surface-variant font-data-numeric">DATA_EXTRACT</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence Repository -->
+<div class="h-1/3 glass-panel rounded-lg flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-label-caps text-on-surface-variant">EVIDENCE REPOSITORY</h3>
+<span class="font-data-numeric text-primary text-[12px]">12 ITEMS</span>
+</div>
+<div class="flex-1 overflow-x-auto p-4 flex gap-4 scroll-smooth">
+<!-- Evidence Item -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="h-24 w-full bg-surface-container-high rounded border border-outline-variant overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A gritty, high-contrast black and white CCTV security camera still showing a dark alleyway with grainy textures. The scene is illuminated by a single harsh streetlamp casting long, dramatic shadows. The aesthetic is surveillance-focused with technical time-stamp overlays in the corner and a sense of cold, digital observation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKyXrJ11M87ntvudEuUXS1rYbmXPfpUEttk-h9d8LUhK6ZDM6mILvvhK7TJmWGzMtEkUvaqAnHsO1E6LLzWiGbtP1S-yrclyW04rkd93f04PJ4rdM7XZKZBkteaYEvODkmozupEPXVzeMLQnvw6CJcdW8q7vr4lWRLi7rzUamVYpJpEg82BHeiBB32fCehM7jjTi5A4uS_a4OC_uKJcsgpmWX2J1sPrk1Lvy9mdwZZHq_6jB_uOlzhWZPWyjNoWGis-dTd6NtyRhYi"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all bg-primary/10">
+<span class="material-symbols-outlined text-white">play_circle</span>
+</div>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface truncate">CCTV_CAM_04.MP4</p>
+</div>
+<!-- Evidence Item 2 -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="h-24 w-full bg-surface-container-high rounded border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">picture_as_pdf</span>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface truncate">AUTOPSY_REP.PDF</p>
+</div>
+<!-- Evidence Item 3 -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="h-24 w-full bg-surface-container-high rounded border border-outline-variant overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A extreme close-up forensic photograph of a fingerprint lifted from a metallic surface using ultraviolet dusting powder. The fingerprint glows in a vibrant electric blue against a deep navy blue background. The lighting is clinical and sharp, revealing intricate ridges and patterns in hyper-detail, consistent with a high-tech crime lab aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYTPKGOTR_oQqEdRNP2U_Gq90AzUF95EzUC5VRBxm3uBGDFQezBZ5zehR8vJoTmFUub3qP6XEPc6v3wWSqNSLpg-m-6CtmqcM-_LoIpG1fMN3KPqNk5qxJ8_BeVEivEGveuNqbwvEk-cIXRmKsFQgZJNbbQntSCIT-G_aOuR2pH4qQlorvs9wChAXMCCF0001eZGoMXnhlNxRXvSDpyIlO13L7U5wrYCF1PZ7iWfy4ve6Onix_J85q0KXU5zkmswz4pjpSGz_5zEUv"/>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface truncate">FINGERPRINT_A1.JPG</p>
+</div>
+<!-- Evidence Item 4 -->
+<div class="min-w-[140px] flex flex-col gap-2 group cursor-pointer">
+<div class="h-24 w-full bg-surface-container-high rounded border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">audio_file</span>
+</div>
+<p class="font-label-caps text-[10px] text-on-surface truncate">INTERRO_REC_01.WAV</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Suspect Profile & AI Sidebar -->
+<section class="col-span-3 flex flex-col gap-gutter">
+<!-- Suspect Profile Summary -->
+<div class="glass-panel rounded-lg p-component-padding-x py-4 alert-glow border-t-2 border-error">
+<h3 class="font-label-caps text-on-surface-variant mb-4">SUSPECT PROFILE</h3>
+<div class="flex flex-col items-center gap-4 mb-6">
+<div class="relative">
+<img class="w-24 h-24 rounded-full border-4 border-surface-container-highest object-cover" data-alt="A stern, high-resolution portrait of a middle-aged man with a neutral expression, styled as a police booking photograph. The lighting is flat and clinical, typical of a studio setting. The background is a plain, dark charcoal grey. The overall mood is serious and authoritative, fitting for a law enforcement database profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARR0wz2tsNN-TDWlrfk-dtLt2G86x0mvl8NGeZjOejJZVVzAYBUwscA3FjjQJeXt1nM2TPXuO0tSCZ06_SH6Sozw864lmACeH0YiJFxmbbH7psay6IlPNAhEQyl6_m1tDtrRrNBH5OAhA0O7NSxN1ZbE5NOyEkosWEQj2SV7GWG3oSJUCZCKc-rG2RwEO9W-cdC4OvINFa_2auQ0IGjmfBppYvUvXUQ2PFR1hVRosRANKLI2uZb-sCWND5Pu-0KDBbZK2uGeusUQ2e"/>
+<div class="absolute bottom-0 right-0 bg-error text-white font-data-numeric text-[10px] px-2 py-0.5 rounded-full">85% RISK</div>
+</div>
+<div class="text-center">
+<p class="font-headline-sm text-on-surface">Raju Vishwakarma</p>
+<p class="font-data-numeric text-[12px] text-on-surface-variant">ID: KSP-992-B</p>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-1">PRIMARY ASSOCIATIONS</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant px-2 py-1 rounded text-[11px] border border-outline-variant">Gully Boys Gang</span>
+<span class="bg-surface-variant px-2 py-1 rounded text-[11px] border border-outline-variant">Vinod K.</span>
+</div>
+</div>
+<div class="p-3 bg-error/5 border border-error/20 rounded">
+<p class="font-label-caps text-[10px] text-error">ALERTS</p>
+<p class="font-body-sm text-on-surface mt-1">Previous record of violent evasion. Approach with Delta clearance.</p>
+</div>
+</div>
+</div>
+<!-- AI Assistance Sidebar -->
+<div class="glass-panel rounded-lg flex-1 flex flex-col p-component-padding-x py-4 overflow-hidden">
+<h3 class="font-label-caps text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+                    AI ASSISTANCE
+                </h3>
+<div class="flex flex-col gap-2">
+<button class="w-full flex items-center justify-between px-3 py-3 rounded bg-surface-container-high border border-outline-variant hover:border-primary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">summarize</span>
+<span class="font-body-base">Generate Summary</span>
+</div>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-3 rounded bg-surface-container-high border border-outline-variant hover:border-primary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">find_in_page</span>
+<span class="font-body-base">Find Similar Cases</span>
+</div>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-3 rounded bg-surface-container-high border border-outline-variant hover:border-primary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">lightbulb</span>
+<span class="font-body-base">Suggest Leads</span>
+</div>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-3 rounded bg-surface-container-high border border-outline-variant hover:border-primary transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">auto_graph</span>
+<span class="font-body-base">Create Timeline</span>
+</div>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+<!-- Terminal-Style Activity Log -->
+<div class="mt-6 flex-1 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant overflow-hidden font-code-terminal">
+<p class="text-[10px] text-primary mb-2">[AI_KERNEL_LOADED]</p>
+<div class="text-[11px] space-y-1.5 opacity-80 overflow-y-auto max-h-[120px]">
+<p class="text-on-surface"><span class="text-on-surface-variant">[14:02]</span> SYSTEM &gt; Scanning FIR 45892 data...</p>
+<p class="text-on-surface"><span class="text-on-surface-variant">[14:02]</span> SYSTEM &gt; 4 associations found.</p>
+<p class="text-on-surface"><span class="text-on-surface-variant">[14:03]</span> AI &gt; Suggesting lead: 'Vinod K.' call records.</p>
+<p class="text-on-surface animate-pulse"><span class="text-on-surface-variant">[14:05]</span> AI &gt; Monitoring...</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (FAB) -->
+<div class="z-50 flex items-center justify-center fixed bottom-8 right-8 rounded-full w-auto px-6 py-4 bg-primary dark:bg-primary shadow-lg shadow-[0_0_20px_rgba(173,198,255,0.3)] hover:brightness-110 hover:scale-105 transition-all active:scale-95 cursor-pointer">
+<div class="flex items-center gap-2 text-on-primary">
+<span class="material-symbols-outlined" data-weight="fill">smart_toy</span>
+<span class="font-label-caps text-label-caps">Ask KSP AI</span>
+</div>
+</div>
+<!-- Background Shader Overlay -->
+<div class="fixed inset-0 -z-10 bg-[#051424] opacity-50 pointer-events-none"></div>
+<!-- Simple scanline effect -->
+<div class="fixed inset-0 pointer-events-none -z-5 overflow-hidden opacity-[0.03]">
+<div class="w-full h-full bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-[2] bg-[length:100%_4px,3px_100%] pointer-events-none"></div>
+</div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => el.classList.add('scale-95'));
+            el.addEventListener('mouseup', () => el.classList.remove('scale-95'));
+            el.addEventListener('mouseleave', () => el.classList.remove('scale-95'));
+        });
+
+        // Simulating some dynamic behavior for the Case Board
+        const boardItems = document.querySelectorAll('.glass-panel');
+        boardItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                if (!item.classList.contains('border-primary')) {
+                    item.style.borderColor = 'rgba(173, 198, 255, 0.4)';
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                 if (!item.classList.contains('border-primary') && !item.classList.contains('border-error')) {
+                    item.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                 }
+            });
+        });
+    </script>
+</body></html>

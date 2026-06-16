@@ -1,0 +1,101 @@
+fir_id,fir_number,accused_id,name,age,gender,occupation,address,nationality,socio_economic_status,education,prior_cases,gang_affiliated,gang_name,arrest_date
+1,FIR-2023-11-0001,ACC-0001,Rajesh Kumar,35,Male,Unemployed,"115, Peri Marg, Yelahanka",Indian,BPL,Post Graduate,8,True,Cyber Cell,2023-09-14
+2,FIR-2025-17-0002,ACC-0002,George Rodrigues,41,Male,Security Guard,"123, Mandal Path, Koramangala",Indian,Lower Middle Class,Post Graduate,1,True,Cyber Cell,2025-05-19
+3,FIR-2025-18-0003,ACC-0003,Hanumantha Reddy,51,Male,Street Vendor,"62, Johal Circle, Indiranagar",Indian,Lower Middle Class,Illiterate,5,True,Cyber Cell,
+4,FIR-2025-08-0004,ACC-0004,Anitha S,46,Female,Government Employee,"143, Ranganathan Street, Whitefield",Indian,Lower Middle Class,Graduation,4,True,Cyber Cell,2025-10-18
+5,FIR-2025-15-0005,ACC-0005,Farukh Khan,22,Male,Auto Rickshaw Driver,"339, Chopra Circle, Indiranagar",Indian,Middle Class,Illiterate,3,False,,2025-10-15
+6,FIR-2022-02-0006,ACC-0006,Venkatesh Rao,44,Male,Domestic Worker,"247, Rajan Road, Jayanagar",Indian,Upper Middle Class,Illiterate,2,False,,2022-02-24
+7,FIR-2023-18-0007,ACC-0007,Darshan Kumar,33,Male,Electrician,"237, Varma Street, Mysuru South",Indian,Middle Class,Post Graduate,6,True,Cyber Cell,
+8,FIR-2025-08-0008,ACC-0008,Rose Crasta,54,Female,Business Owner,"162, Virk Nagar, Electronic City",Indian,Lower Middle Class,Secondary,3,False,,2025-05-20
+9,FIR-2023-07-0009,ACC-0009,Stanley Pinto,33,Male,Mechanic,"146, Dutt Road, HSR Layout",Indian,Upper Middle Class,Post Graduate,4,True,Cyber Cell,2023-07-09
+10,FIR-2024-07-0010,ACC-0010,Rajesh Kumar,35,Male,Unemployed,"115, Peri Marg, Yelahanka",Indian,BPL,Post Graduate,8,True,Whitefield Gang,2024-11-26
+11,FIR-2022-14-0011,ACC-0011,Anitha S,46,Female,Government Employee,"143, Ranganathan Street, Whitefield",Indian,Lower Middle Class,Graduation,4,True,Cyber Cell,
+12,FIR-2025-12-0012,ACC-0012,Irfan Pasha,53,Male,Painter,"499, Thaker Chowk, Ballari",Indian,Lower Middle Class,Primary,2,False,,
+13,FIR-2023-02-0013,ACC-0013,Sabeena Khan,37,Female,Unemployed,"115, Reddy Path, Whitefield",Indian,Lower Middle Class,Graduation,5,False,,
+14,FIR-2025-09-0014,ACC-0014,Zareena Pasha,47,Female,Carpenter,"136, Batta Circle, Yelahanka",Indian,Lower Middle Class,Post Graduate,6,True,South Bengaluru Network,
+15,FIR-2025-17-0015,ACC-0015,Abdul Rasheed,39,Male,Retired,"161, Kadakia, Malleshwaram",Indian,Middle Class,Post Graduate,4,False,,2025-11-14
+16,FIR-2023-20-0016,ACC-0016,Santosh Verma,36,Male,Student,"221, Badal, Shivamogga",Indian,High Income,Secondary,7,False,,2023-09-14
+17,FIR-2023-08-0017,ACC-0017,Rajesh Kumar,35,Male,Unemployed,"115, Peri Marg, Yelahanka",Indian,BPL,Post Graduate,8,True,Whitefield Gang,
+18,FIR-2024-01-0018,ACC-0018,Ravi Shankar,20,Male,Driver,"206, Sridhar Chowk, Electronic City",Indian,BPL,Primary,6,False,,2024-06-01
+19,FIR-2024-15-0019,ACC-0019,Rekha Gowda,48,Female,Street Vendor,"133, Tara Chowk, Indiranagar",Indian,Middle Class,Post Graduate,7,False,,2024-11-08
+20,FIR-2024-03-0020,ACC-0020,Lakshmi Bai,31,Female,Painter,"200, Warrior Nagar, Shivamogga",Indian,BPL,Post Graduate,6,False,,
+21,FIR-2024-13-0021,ACC-0021,George Rodrigues,43,Male,Government Employee,"289, Cherian Chowk, Whitefield",Indian,BPL,Graduation,2,False,,
+22,FIR-2025-16-0022,ACC-0022,Ravi Shankar,22,Male,Auto Rickshaw Driver,"387, Sibal Nagar, Whitefield",Indian,Lower Middle Class,Primary,0,False,,2025-01-13
+23,FIR-2022-06-0023,ACC-0023,Zareena Pasha,30,Female,Software Engineer,"304, Nanda Street, Indiranagar",Indian,BPL,Secondary,1,True,South Bengaluru Network,
+24,FIR-2025-12-0024,ACC-0024,Kiran Raj,52,Male,Domestic Worker,"239, Manne Road, Mangaluru",Indian,High Income,Secondary,5,False,,2025-12-31
+25,FIR-2023-09-0025,ACC-0025,Mahesh Reddy,33,Male,Painter,"251, Chacko, Tumakuru",Indian,Lower Middle Class,Graduation,7,False,,2023-08-12
+26,FIR-2023-09-0026,ACC-0026,Prasad Shetty,39,Male,Shopkeeper,"48, Dasgupta Road, Mysuru South",Indian,BPL,Secondary,4,True,South Bengaluru Network,2023-06-04
+27,FIR-2023-07-0027,ACC-0027,Rajesh Kumar,35,Male,Unemployed,"115, Peri Marg, Yelahanka",Indian,BPL,Post Graduate,8,True,Cyber Cell,
+28,FIR-2023-01-0028,ACC-0028,Venkatesh Rao,21,Male,Farmer,"482, Parmer Circle, Belagavi",Indian,BPL,Illiterate,6,False,,
+29,FIR-2025-14-0029,ACC-0029,Mumtaz Banu,46,Female,Security Guard,"441, Patla Circle, Shivamogga",Indian,Upper Middle Class,Secondary,0,True,Whitefield Gang,
+30,FIR-2025-08-0030,ACC-0030,Meena Kumari,32,Female,Farmer,"404, Basak Street, Shivamogga",Indian,Lower Middle Class,Graduation,1,False,,2026-01-07
+31,FIR-2022-10-0031,ACC-0031,Padmavathi K,50,Female,Teacher,"253, Hora Marg, Hubballi",Indian,BPL,Post Graduate,0,False,,2022-10-06
+32,FIR-2022-09-0032,ACC-0032,Padmavathi K,29,Female,Government Employee,"224, Chaudhry Chowk, Belagavi",Indian,BPL,Graduation,5,False,,2022-04-18
+33,FIR-2024-18-0033,ACC-0033,Farukh Khan,22,Male,Auto Rickshaw Driver,"339, Chopra Circle, Indiranagar",Indian,Middle Class,Illiterate,3,False,,
+34,FIR-2023-15-0034,ACC-0034,Hanumantha Reddy,49,Male,Shopkeeper,"15, Narain Circle, Ballari",Indian,Lower Middle Class,Primary,4,True,Cyber Cell,2023-03-21
+35,FIR-2023-16-0035,ACC-0035,Sudha Murthy,50,Female,Carpenter,"443, Thakkar Circle, Hebbal",Indian,Middle Class,Graduation,5,False,,
+36,FIR-2024-18-0036,ACC-0036,Farukh Khan,33,Male,Government Employee,"197, Sibal Path, Indiranagar",Indian,Upper Middle Class,Illiterate,5,False,,2024-02-18
+37,FIR-2024-15-0037,ACC-0037,Anitha S,46,Female,Government Employee,"143, Ranganathan Street, Whitefield",Indian,Lower Middle Class,Graduation,4,True,South Bengaluru Network,
+38,FIR-2023-18-0038,ACC-0038,Kiran Raj,22,Male,Unemployed,"324, Thaman Street, Marathahalli",Indian,Lower Middle Class,Illiterate,6,True,Cyber Cell,
+39,FIR-2023-14-0039,ACC-0039,Venkatesh Rao,29,Male,Software Engineer,"313, Ratti Marg, Mysuru South",Indian,High Income,Primary,7,False,,2023-06-02
+40,FIR-2023-12-0040,ACC-0040,Vijayalakshmi R,30,Female,Plumber,"437, Shah, Belagavi",Indian,BPL,Primary,6,False,,2023-09-27
+41,FIR-2023-16-0041,ACC-0041,Prasad Shetty,39,Male,Shopkeeper,"48, Dasgupta Road, Mysuru South",Indian,BPL,Secondary,4,True,Cyber Cell,
+42,FIR-2023-03-0042,ACC-0042,Anitha S,46,Female,Government Employee,"143, Ranganathan Street, Whitefield",Indian,Lower Middle Class,Graduation,4,True,Cyber Cell,
+43,FIR-2024-11-0043,ACC-0043,Prasad Shetty,39,Male,Shopkeeper,"48, Dasgupta Road, Mysuru South",Indian,BPL,Secondary,4,True,Cyber Cell,
+44,FIR-2024-09-0044,ACC-0044,Prasad Shetty,39,Male,Shopkeeper,"48, Dasgupta Road, Mysuru South",Indian,BPL,Secondary,4,True,South Bengaluru Network,2024-03-07
+45,FIR-2022-04-0045,ACC-0045,Darshan Kumar,33,Male,Electrician,"237, Varma Street, Mysuru South",Indian,Middle Class,Post Graduate,6,True,Whitefield Gang,2022-04-27
+46,FIR-2025-05-0046,ACC-0046,Padmavathi K,20,Female,Mechanic,"112, Bobal Path, Hubballi",Indian,Upper Middle Class,Primary,5,True,Cyber Cell,
+47,FIR-2022-20-0047,ACC-0047,Anitha S,46,Female,Government Employee,"143, Ranganathan Street, Whitefield",Indian,Lower Middle Class,Graduation,4,True,Cyber Cell,2022-04-20
+48,FIR-2022-18-0048,ACC-0048,Ganesh Hegde,18,Male,Mechanic,"405, Baral Zila, Indiranagar",Indian,High Income,Secondary,0,False,,2023-01-10
+49,FIR-2022-08-0049,ACC-0049,Rajesh Kumar,35,Male,Unemployed,"115, Peri Marg, Yelahanka",Indian,BPL,Post Graduate,8,True,Whitefield Gang,2022-04-19
+50,FIR-2025-11-0050,ACC-0050,Ravi Shankar,20,Male,Driver,"206, Sridhar Chowk, Electronic City",Indian,BPL,Primary,6,False,,
+51,FIR-2024-15-0051,ACC-0051,Farukh Khan,22,Male,Auto Rickshaw Driver,"339, Chopra Circle, Indiranagar",Indian,Middle Class,Illiterate,3,False,,
+52,FIR-2025-12-0052,ACC-0052,Abdul Rasheed,25,Male,Painter,"182, Gour Chowk, Mangaluru",Indian,BPL,Secondary,4,False,,
+53,FIR-2024-19-0053,ACC-0053,Kiran Raj,35,Male,Daily Wage Labourer,"93, Ratta Marg, Electronic City",Indian,Middle Class,Secondary,5,True,Whitefield Gang,2024-06-10
+54,FIR-2025-11-0054,ACC-0054,Venkatesh Rao,21,Male,Software Engineer,"140, Chakrabarti, Hubballi",Indian,Upper Middle Class,Graduation,7,False,,2025-05-23
+55,FIR-2023-10-0055,ACC-0055,Rajesh Kumar,31,Male,Security Guard,"485, Keer Ganj, Jayanagar",Indian,Lower Middle Class,Secondary,4,False,,2023-04-02
+56,FIR-2024-13-0056,ACC-0056,Roshan Crasta,38,Male,Government Employee,"220, Verma Chowk, Shivamogga",Indian,Upper Middle Class,Graduation,4,True,South Bengaluru Network,
+57,FIR-2023-03-0057,ACC-0057,Anitha S,46,Female,Government Employee,"143, Ranganathan Street, Whitefield",Indian,Lower Middle Class,Graduation,4,True,Whitefield Gang,2023-10-04
+58,FIR-2022-09-0058,ACC-0058,Venkatesh Rao,49,Male,Street Vendor,"387, Golla Nagar, Shivamogga",Indian,High Income,Graduation,5,False,,
+59,FIR-2022-15-0059,ACC-0059,Mohammed Imran,23,Male,Retired,"305, Majumdar Chowk, Kalaburagi",Indian,Upper Middle Class,Graduation,8,True,South Bengaluru Network,
+60,FIR-2023-06-0060,ACC-0060,Shivakumar B,41,Male,Security Guard,"199, Sabharwal Circle, Mangaluru",Indian,Middle Class,Post Graduate,0,False,,2023-06-13
+61,FIR-2023-05-0061,ACC-0061,Rajesh Kumar,23,Male,Student,"120, Walia Nagar, Kalaburagi",Indian,High Income,Illiterate,7,False,,
+62,FIR-2023-10-0062,ACC-0062,Sudha Murthy,32,Female,Carpenter,"80, Mammen Street, Hebbal",Indian,Middle Class,Illiterate,8,True,Cyber Cell,2023-03-18
+63,FIR-2025-14-0063,ACC-0063,Irfan Pasha,46,Male,Unemployed,"274, Buch Street, Indiranagar",Indian,Middle Class,Graduation,3,False,,2025-11-15
+64,FIR-2025-09-0064,ACC-0064,Farukh Khan,51,Male,Shopkeeper,"146, Chakraborty Marg, Hebbal",Indian,Lower Middle Class,Secondary,7,False,,
+65,FIR-2024-13-0065,ACC-0065,Rajesh Kumar,23,Male,Student,"120, Walia Nagar, Kalaburagi",Indian,High Income,Illiterate,7,False,,2024-02-17
+66,FIR-2025-07-0066,ACC-0066,Ravi Shankar,37,Male,Shopkeeper,"25, Murty Circle, Indiranagar",Indian,Upper Middle Class,Post Graduate,7,True,Whitefield Gang,
+67,FIR-2023-19-0067,ACC-0067,Mahesh Reddy,51,Male,Teacher,"260, Manda Chowk, Kalaburagi",Indian,High Income,Illiterate,6,False,,2023-02-13
+68,FIR-2022-19-0068,ACC-0068,Peter Fernandes,29,Male,Street Vendor,"357, Bhatnagar Nagar, Belagavi",Indian,Lower Middle Class,Primary,1,False,,
+69,FIR-2022-10-0069,ACC-0069,Farukh Khan,22,Male,Auto Rickshaw Driver,"339, Chopra Circle, Indiranagar",Indian,Middle Class,Illiterate,3,False,,
+70,FIR-2022-17-0070,ACC-0070,Zareena Pasha,47,Female,Carpenter,"136, Batta Circle, Yelahanka",Indian,Lower Middle Class,Post Graduate,6,True,Whitefield Gang,
+71,FIR-2022-12-0071,ACC-0071,Padmavathi K,21,Female,Software Engineer,"344, Hegde Zila, Mysuru South",Indian,Middle Class,Post Graduate,2,True,Whitefield Gang,
+72,FIR-2025-19-0072,ACC-0072,Shivakumar B,46,Male,Software Engineer,"294, Buch Ganj, Yelahanka",Indian,High Income,Secondary,6,False,,
+73,FIR-2025-15-0073,ACC-0073,Sudha Murthy,25,Female,Carpenter,"437, Basu Marg, Hebbal",Indian,Upper Middle Class,Primary,7,True,Cyber Cell,2025-07-01
+74,FIR-2024-06-0074,ACC-0074,Prasad Shetty,39,Male,Shopkeeper,"48, Dasgupta Road, Mysuru South",Indian,BPL,Secondary,4,True,Whitefield Gang,2024-11-18
+75,FIR-2024-13-0075,ACC-0075,Ganesh Hegde,38,Male,Software Engineer,"231, Gulati Chowk, Hubballi",Indian,High Income,Secondary,2,False,,2024-12-31
+76,FIR-2023-10-0076,ACC-0076,Ganesh Hegde,37,Male,Retired,"274, Korpal Nagar, Hebbal",Indian,High Income,Primary,2,False,,
+77,FIR-2024-20-0077,ACC-0077,Saleem Ahmed,47,Male,Teacher,"64, Sheth Nagar, Mysuru South",Indian,BPL,Post Graduate,3,True,South Bengaluru Network,
+78,FIR-2023-20-0078,ACC-0078,Nagaraj M,26,Male,Mechanic,"264, Mishra Ganj, Tumakuru",Indian,BPL,Secondary,3,False,,2023-10-31
+79,FIR-2023-11-0079,ACC-0079,Sherly D'Souza,47,Female,Domestic Worker,"451, Hans Path, Marathahalli",Indian,Upper Middle Class,Illiterate,1,False,,2023-10-20
+80,FIR-2022-10-0080,ACC-0080,Saleem Ahmed,41,Male,Plumber,"188, Jaggi Zila, Koramangala",Indian,Upper Middle Class,Illiterate,8,False,,2022-01-22
+81,FIR-2024-04-0081,ACC-0081,Irfan Pasha,27,Male,Student,"309, Wadhwa Ganj, Kalaburagi",Indian,Upper Middle Class,Post Graduate,0,True,Whitefield Gang,
+82,FIR-2025-06-0082,ACC-0082,Rose Crasta,37,Female,Domestic Worker,"418, Edwin Road, Whitefield",Indian,Middle Class,Secondary,1,False,,2025-06-19
+83,FIR-2022-19-0083,ACC-0083,Usha Rani,33,Female,Auto Rickshaw Driver,"294, Mittal Path, Malleshwaram",Indian,Lower Middle Class,Illiterate,7,False,,
+84,FIR-2025-17-0084,ACC-0084,Sherly D'Souza,42,Female,Driver,"490, Bawa, HSR Layout",Indian,Upper Middle Class,Post Graduate,5,False,,
+85,FIR-2025-10-0085,ACC-0085,Farukh Khan,22,Male,Auto Rickshaw Driver,"339, Chopra Circle, Indiranagar",Indian,Middle Class,Illiterate,3,False,,2025-11-26
+86,FIR-2024-03-0086,ACC-0086,Prasad Shetty,52,Male,Farmer,"478, Krishna Ganj, Tumakuru",Indian,Middle Class,Primary,1,False,,2024-07-17
+87,FIR-2025-05-0087,ACC-0087,Maria Pinto,30,Female,Security Guard,"165, Prabhakar Road, Marathahalli",Indian,BPL,Illiterate,3,True,Whitefield Gang,
+88,FIR-2023-20-0088,ACC-0088,Usha Rani,50,Female,Street Vendor,"140, Ramesh Marg, Jayanagar",Indian,BPL,Secondary,2,False,,2023-12-18
+89,FIR-2024-13-0089,ACC-0089,Rajesh Kumar,23,Male,Student,"120, Walia Nagar, Kalaburagi",Indian,High Income,Illiterate,7,False,,
+90,FIR-2022-19-0090,ACC-0090,Suresh Gowda,25,Male,Street Vendor,"158, Nigam Circle, HSR Layout",Indian,Upper Middle Class,Post Graduate,4,True,Cyber Cell,2022-02-17
+91,FIR-2025-18-0091,ACC-0091,Lokesh Gowda,46,Male,Business Owner,"361, Verma Path, Mysuru North",Indian,BPL,Post Graduate,1,True,Cyber Cell,2025-01-25
+92,FIR-2024-16-0092,ACC-0092,Usha Rani,50,Female,Painter,"234, Tak, Shivamogga",Indian,BPL,Post Graduate,7,False,,
+93,FIR-2023-10-0093,ACC-0093,Sabeena Khan,42,Female,Street Vendor,"446, Kala, Mysuru South",Indian,Upper Middle Class,Illiterate,8,False,,
+94,FIR-2024-18-0094,ACC-0094,Hanumantha Reddy,40,Male,Carpenter,"142, Ratti, Jayanagar",Indian,BPL,Illiterate,6,True,Whitefield Gang,
+95,FIR-2022-07-0095,ACC-0095,Peter Fernandes,54,Male,Driver,"296, Shroff Road, Ballari",Indian,Middle Class,Primary,4,False,,2022-11-03
+96,FIR-2023-16-0096,ACC-0096,Farukh Khan,44,Male,Painter,"77, Jayaraman Path, Marathahalli",Indian,Upper Middle Class,Primary,8,False,,
+97,FIR-2023-13-0097,ACC-0097,Rajesh Kumar,23,Male,Student,"120, Walia Nagar, Kalaburagi",Indian,High Income,Illiterate,7,False,,2023-06-30
+98,FIR-2024-18-0098,ACC-0098,Santosh Verma,18,Male,Student,"480, Walia Street, Jayanagar",Indian,BPL,Graduation,3,False,,
+99,FIR-2024-17-0099,ACC-0099,Fatima Begum,31,Female,Mechanic,"161, Kurian Street, Mangaluru",Indian,BPL,Post Graduate,3,False,,2024-09-08
+100,FIR-2025-08-0100,ACC-0100,Darshan Kumar,33,Male,Electrician,"237, Varma Street, Mysuru South",Indian,Middle Class,Post Graduate,6,True,Cyber Cell,

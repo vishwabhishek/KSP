@@ -1,0 +1,84 @@
+field,description
+case_id,Synthetic unique crime case identifier.
+fir_number,Synthetic FIR number in station/year/sequence format.
+fir_year,Synthetic field for crime intelligence analytics.
+date_occurred,Synthetic field for crime intelligence analytics.
+date_reported,Synthetic field for crime intelligence analytics.
+report_delay_days,Synthetic field for crime intelligence analytics.
+day_of_week,Synthetic field for crime intelligence analytics.
+month,Synthetic field for crime intelligence analytics.
+season,Synthetic field for crime intelligence analytics.
+festival_event,Synthetic field for crime intelligence analytics.
+district,Synthetic field for crime intelligence analytics.
+district_kn,Synthetic field for crime intelligence analytics.
+police_station,Synthetic field for crime intelligence analytics.
+beat_id,Synthetic field for crime intelligence analytics.
+city_town_village,Synthetic field for crime intelligence analytics.
+urban_rural,Synthetic field for crime intelligence analytics.
+latitude,Synthetic field for crime intelligence analytics.
+longitude,Synthetic field for crime intelligence analytics.
+location_type,Synthetic field for crime intelligence analytics.
+crime_category,Primary crime class for analytics and conversational filtering.
+ipc_sections,Synthetic field for crime intelligence analytics.
+special_act,Synthetic field for crime intelligence analytics.
+modus_operandi,Observed or alleged method used in the incident.
+weapon_used,Synthetic field for crime intelligence analytics.
+property_type,Synthetic field for crime intelligence analytics.
+property_value_inr,Synthetic field for crime intelligence analytics.
+case_status,Synthetic field for crime intelligence analytics.
+investigation_stage,Synthetic field for crime intelligence analytics.
+chargesheet_date,Synthetic field for crime intelligence analytics.
+court_outcome,Synthetic field for crime intelligence analytics.
+case_summary_en,Synthetic field for crime intelligence analytics.
+qa_query_en,Example English natural language query this row can help answer.
+qa_query_kn,Example Kannada natural language query this row can help answer.
+accused_count,Synthetic field for crime intelligence analytics.
+victim_count,Synthetic field for crime intelligence analytics.
+primary_accused_id,Synthetic field for crime intelligence analytics.
+primary_accused_name,Synthetic field for crime intelligence analytics.
+accused_age,Synthetic field for crime intelligence analytics.
+accused_gender,Synthetic field for crime intelligence analytics.
+accused_occupation,Synthetic field for crime intelligence analytics.
+accused_education,Synthetic field for crime intelligence analytics.
+accused_income_bracket,Synthetic field for crime intelligence analytics.
+accused_migration_status,Synthetic field for crime intelligence analytics.
+accused_prior_cases,Synthetic field for crime intelligence analytics.
+repeat_offender_flag,Synthetic field for crime intelligence analytics.
+offender_profile,Synthetic field for crime intelligence analytics.
+primary_victim_id,Synthetic field for crime intelligence analytics.
+primary_victim_name,Synthetic field for crime intelligence analytics.
+victim_age,Synthetic field for crime intelligence analytics.
+victim_gender,Synthetic field for crime intelligence analytics.
+victim_occupation,Synthetic field for crime intelligence analytics.
+victim_vulnerability,Synthetic field for crime intelligence analytics.
+victim_accused_relationship,Synthetic field for crime intelligence analytics.
+organized_crime_flag,Synthetic field for crime intelligence analytics.
+gang_id,Synthetic field for crime intelligence analytics.
+network_degree,Synthetic count of graph links for the primary accused or case.
+known_associates_count,Synthetic field for crime intelligence analytics.
+phone_id,Synthetic field for crime intelligence analytics.
+vehicle_id,Synthetic field for crime intelligence analytics.
+financial_account_id,Synthetic field for crime intelligence analytics.
+suspicious_transaction_count,Synthetic field for crime intelligence analytics.
+transaction_value_inr,Synthetic field for crime intelligence analytics.
+money_trail_flag,Synthetic field for crime intelligence analytics.
+cyber_indicator,Synthetic field for crime intelligence analytics.
+substance_abuse_indicator,Synthetic field for crime intelligence analytics.
+domestic_context_flag,Synthetic field for crime intelligence analytics.
+socioeconomic_stress_index,Synthetic field for crime intelligence analytics.
+education_index,Synthetic field for crime intelligence analytics.
+unemployment_index,Synthetic field for crime intelligence analytics.
+migrant_density_index,Synthetic field for crime intelligence analytics.
+urbanization_index,Synthetic field for crime intelligence analytics.
+hotspot_score,Synthetic 1-100 score estimating local hotspot intensity.
+cluster_id,Synthetic field for crime intelligence analytics.
+early_warning_flag,Y when hotspot/risk/network signals suggest proactive monitoring.
+accused_risk_score,"Synthetic 1-99 offender prioritization score based on prior cases, network links, organized crime, and severity."
+similar_case_ids,Synthetic field for crime intelligence analytics.
+recommended_leads,Synthetic field for crime intelligence analytics.
+evidence_strength_score,Synthetic field for crime intelligence analytics.
+source_confidence_score,Synthetic field for crime intelligence analytics.
+evidence_refs,Pipe-separated evidence trail identifiers for explainable answers.
+data_sensitivity_level,Synthetic field for crime intelligence analytics.
+access_role_required,Synthetic field for crime intelligence analytics.
+audit_tag,Synthetic field for crime intelligence analytics.
